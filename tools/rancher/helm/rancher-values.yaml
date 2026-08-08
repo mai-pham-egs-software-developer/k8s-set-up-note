@@ -1,0 +1,12 @@
+# helm install rancher rancher-stable/rancher \
+#   --namespace cattle-system --create-namespace \
+#   -f rancher-values.yaml \
+#   --set bootstrapPassword=<password>   # pass out-of-band, don't commit it
+#
+# For another target, replace the dash-separated IP in `hostname` with the
+# new node's IP (sslip.io resolves "a-b-c-d.sslip.io" -> a.b.c.d).
+hostname: rancher.192-168-100-245.sslip.io
+replicas: 1
+ingress:
+  tls:
+    source: rancher

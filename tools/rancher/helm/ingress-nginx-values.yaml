@@ -1,0 +1,13 @@
+# helm install ingress-nginx ingress-nginx/ingress-nginx \
+#   --namespace ingress-nginx --create-namespace \
+#   -f ingress-nginx-values.yaml
+#
+# NodePort instead of hostNetwork: lab-pc already has Apache2 (Debian default,
+# unused) bound to host port 80, so hostNetwork mode collides with it on startup
+# (nginx: "port 80 is already in use"). NodePort sidesteps that entirely.
+controller:
+  service:
+    type: NodePort
+    nodePorts:
+      http: 30080
+      https: 30443

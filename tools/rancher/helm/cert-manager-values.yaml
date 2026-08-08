@@ -1,0 +1,5 @@
+# helm install cert-manager jetstack/cert-manager \
+#   --namespace cert-manager --create-namespace \
+#   -f cert-manager-values.yaml
+crds:
+  enabled: true
